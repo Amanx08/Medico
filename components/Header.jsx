@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import Link from 'next/link';
 
-const Header = ({ activeSection, onToggleMobileNav, onNavLinkClick, mobileNavActive }) => {
+const Header = ({ onToggleMobileNav, mobileNavActive }) => {
   const [primaryOpen, setPrimaryOpen] = useState(false);
   const [deepOpen, setDeepOpen] = useState(false);
 
@@ -15,12 +16,12 @@ const Header = ({ activeSection, onToggleMobileNav, onNavLinkClick, mobileNavAct
   };
 
   const handleLinkClick = () => {
-    onNavLinkClick();
     setPrimaryOpen(false);
     setDeepOpen(false);
   };
 
   return (
+    <>
     <header id="header" className="header sticky-top">
       <div className="topbar d-flex align-items-center">
         <div className="container d-flex justify-content-center justify-content-md-between">
@@ -50,37 +51,37 @@ const Header = ({ activeSection, onToggleMobileNav, onNavLinkClick, mobileNavAct
       </div>
       <div className="branding d-flex align-items-center">
         <div className="container position-relative d-flex align-items-center justify-content-between">
-          <a href="#hero" className="logo d-flex align-items-center me-auto" onClick={handleLinkClick}>
+          <Link href="/" className="logo d-flex align-items-center me-auto" onClick={handleLinkClick}>
             <h1 className="sitename">Medilab</h1>
-          </a>
+          </Link>
           <nav id="navmenu" className="navmenu">
             <ul>
-              <li>
-                <a href="#hero" className={activeSection === 'hero' ? 'active' : ''} onClick={handleLinkClick}>
+              {/* <li>
+                <Link href="/" onClick={handleLinkClick}>
                   Home
-                </a>
-              </li>
+                </Link>
+              </li> */}
               <li>
-                <a href="#about" className={activeSection === 'about' ? 'active' : ''} onClick={handleLinkClick}>
+                <Link href="/about" onClick={handleLinkClick}>
                   About
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className={activeSection === 'services' ? 'active' : ''} onClick={handleLinkClick}>
+                <Link href="/services" onClick={handleLinkClick}>
                   Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#departments" className={activeSection === 'departments' ? 'active' : ''} onClick={handleLinkClick}>
+                <Link href="/departments" onClick={handleLinkClick}>
                   Departments
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#doctors" className={activeSection === 'doctors' ? 'active' : ''} onClick={handleLinkClick}>
+                <Link href="/doctors" onClick={handleLinkClick}>
                   Doctors
-                </a>
+                </Link>
               </li>
-              <li className={primaryOpen ? 'dropdown active' : 'dropdown'}>
+              {/* <li className={primaryOpen ? 'dropdown active' : 'dropdown'}>
                 <a href="#" onClick={handlePrimaryToggle}>
                   <span>Dropdown</span> <i className="bi bi-chevron-down toggle-dropdown" />
                 </a>
@@ -138,11 +139,11 @@ const Header = ({ activeSection, onToggleMobileNav, onNavLinkClick, mobileNavAct
                     </a>
                   </li>
                 </ul>
-              </li>
+              </li> */}
               <li>
-                <a href="#contact" className={activeSection === 'contact' ? 'active' : ''} onClick={handleLinkClick}>
+                <Link href="/contact" onClick={handleLinkClick}>
                   Contact
-                </a>
+                </Link>
               </li>
             </ul>
             <i
@@ -150,12 +151,17 @@ const Header = ({ activeSection, onToggleMobileNav, onNavLinkClick, mobileNavAct
               onClick={onToggleMobileNav}
             />
           </nav>
-          <a className="cta-btn d-none d-sm-block" href="#appointment" onClick={handleLinkClick}>
+          <Link className="cta-btn d-none d-sm-block" href="/contact" onClick={handleLinkClick}>
             Make an Appointment
-          </a>
+          </Link>
         </div>
       </div>
+
     </header>
+   
+
+    </>
+    
   );
 };
 
