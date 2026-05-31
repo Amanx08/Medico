@@ -6,7 +6,7 @@ const Footer = () => (
           <a href="#hero" className="logo d-flex align-items-center">
             <span className="sitename">Medilab</span>
           </a>
-          <div className="footer-contact pt-3">
+          <div className="footer-contact pt-3 text-start text-md-start">
             <p>A108 Adam Street</p>
             <p>New York, NY 535022</p>
             <p className="mt-3">
@@ -23,7 +23,7 @@ const Footer = () => (
             <a href="#"><i className="bi bi-linkedin" /></a>
           </div>
         </div>
-        <div className="col-lg-2 col-md-3 footer-links">
+        <div className="col-lg-2 col-md-3 footer-links text-start text-md-start">
           <h4>Useful Links</h4>
           <ul>
             <li><a href="#hero">Home</a></li>
@@ -33,7 +33,7 @@ const Footer = () => (
             <li><a href="#">Privacy policy</a></li>
           </ul>
         </div>
-        <div className="col-lg-2 col-md-3 footer-links">
+        <div className="col-lg-2 col-md-3 footer-links text-start text-md-start">
           <h4>Our Services</h4>
           <ul>
             <li><a href="#">Web Design</a></li>
@@ -43,7 +43,7 @@ const Footer = () => (
             <li><a href="#">Graphic Design</a></li>
           </ul>
         </div>
-        <div className="col-lg-2 col-md-3 footer-links">
+        <div className="col-lg-2 col-md-3 footer-links text-start text-md-start">
           <h4>Hic solutasetp</h4>
           <ul>
             <li><a href="#">Molestiae accusamus iure</a></li>
@@ -53,7 +53,7 @@ const Footer = () => (
             <li><a href="#">Sit quas consectetur</a></li>
           </ul>
         </div>
-        <div className="col-lg-2 col-md-3 footer-links">
+        <div className="col-lg-2 col-md-3 footer-links text-start text-md-start">
           <h4>Nobis illum</h4>
           <ul>
             <li><a href="#">Ipsam</a></li>
